@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piece by Piece — Handmade Jewelry, Munich</title>
+
+  <!-- Google Merchant Center Verification -->
+  <meta name="google-site-verification" content="f6ONWhtq2DTONtUQuz_3f9xQlsIYJwZk8BhbK12c3o" />
+
+  <!-- Google Ads Tag -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17959150424"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-17959150424');
+  </script>
+
+  <!-- Event snippet for Contact conversion -->
+  <script>
+    function gtag_report_conversion(url) {
+      var callback = function () {
+        if (typeof(url) != 'undefined') { window.location = url; }
+      };
+      gtag('event', 'conversion', {
+        'send_to': 'AW-17959150424/tt4QCO-v94UcENjGy_NC',
+        'event_callback': callback
+      });
+      return false;
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink:   #0D0B09;
+      --smoke: #1A1815;
+      --ash:   #2E2B28;
+      --mist:  #8A8580;
+      --cream: #F2EDE5;
+      --parch: #E8E1D5;
+      --gold:  #C4A46B;
+      --gold-l:#D4B87A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ink);
+      color: var(--cream);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.3;
+      mix-blend-mode: overlay;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 28px 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.5s, padding 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(13,11,9,0.92);
+      backdrop-filter: blur(14px);
+      padding: 18px 52px;
+      border-bottom: 1px solid rgba(196,164,107,0.12);
+    }
+    .nav-logo img {
+      height: 48px;
+      filter: brightness(0) invert(1);
+      opacity: 0.88;
+    }
+    .nav-links { list-style: none; display: flex; gap: 42px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--parch);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* HERO */
+    #home {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 52px 88px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('about-image.jpg') center 30% / cover;
+      filter: brightness(0.25) saturate(0.5);
+      transform: scale(1.05);
+      transition: transform 9s ease;
+    }
+    #home:hover .hero-bg { transform: scale(1.0); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,11,9,0.97) 0%, rgba(13,11,9,0.35) 55%, rgba(13,11,9,0.1) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+    .hero-eyebrow {
+      font-size: 10px; font-weight: 300; letter-spacing: 0.32em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 30px;
+      opacity: 0; animation: fadeUp 1s ease 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 300; line-height: 1.1; color: var(--cream);
+      margin-bottom: 36px;
+      opacity: 0; animation: fadeUp 1s ease 0.55s forwards;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-l); }
+    .hero-sub {
+      font-size: 11px; font-weight: 300; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--mist);
+      margin-bottom: 56px;
+      opacity: 0; animation: fadeUp 1s ease 0.8s forwards;
+    }
+    .hero-cta {
+      display: inline-block; text-decoration: none; color: var(--cream);
+      font-size: 10px; font-weight: 300; letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 15px 40px;
+      border: 1px solid rgba(196,164,107,0.5);
+      transition: all 0.4s;
+      opacity: 0; animation: fadeUp 1s ease 1.05s forwards;
+    }
+    .hero-cta:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+    .scroll-hint {
+      position: absolute; bottom: 36px; right: 52px; z-index: 2;
+      font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--mist); writing-mode: vertical-rl;
+      display: flex; align-items: center; gap: 12px;
+      opacity: 0; animation: fadeIn 1s ease 1.6s forwards;
+    }
+    .scroll-hint::after {
+      content: ''; display: block; width: 1px; height: 52px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    /* SHARED SECTION */
+    section { padding: 120px 52px; }
+    .sec-label {
+      font-size: 9px; font-weight: 300; letter-spacing: 0.42em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
+    }
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      font-weight: 300; line-height: 1.12; color: var(--cream);
+    }
+    .sec-title em { font-style: italic; color: var(--gold-l); }
+    .sec-line {
+      width: 56px; height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin: 30px 0;
+    }
+
+    /* ABOUT */
+    #about { background: var(--smoke); }
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 96px; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .about-img {
+      position: relative;
+    }
+    .about-img img {
+      width: 100%; aspect-ratio: 3/4;
+      object-fit: cover;
+      filter: saturate(0.65);
+      display: block;
+    }
+    .about-img::before {
+      content: ''; position: absolute;
+      top: -14px; right: -14px;
+      width: 55%; height: 55%;
+      border-top: 1px solid rgba(196,164,107,0.28);
+      border-right: 1px solid rgba(196,164,107,0.28);
+    }
+    .about-img::after {
+      content: ''; position: absolute;
+      bottom: -14px; left: -14px;
+      width: 55%; height: 55%;
+      border-bottom: 1px solid rgba(196,164,107,0.28);
+      border-left: 1px solid rgba(196,164,107,0.28);
+    }
+    .about-body p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem; line-height: 1.85;
+      color: var(--parch); margin-bottom: 20px;
+    }
+    .about-body p em { font-style: italic; color: var(--cream); }
+
+    /* GALLERY */
+    #gallery { background: var(--ink); }
+    .gallery-head { max-width: 1200px; margin: 0 auto 72px; }
+    .gallery-cat { margin-bottom: 96px; }
+    .cat-header {
+      font-size: 9px; font-weight: 300; letter-spacing: 0.44em;
+      text-transform: uppercase; color: var(--mist);
+      padding-bottom: 18px; margin-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      max-width: 1200px; margin-left: auto; margin-right: auto;
+      display: flex; justify-content: space-between;
+    }
+    .cat-header span { color: rgba(196,164,107,0.35); font-size: 8px; }
+    .g-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 2px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .g-item {
+      position: relative; aspect-ratio: 3/4;
+      overflow: hidden; cursor: pointer;
+      background: var(--ash);
+    }
+    .g-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(0.6) brightness(0.88);
+      transition: all 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+      display: block;
+    }
+    .g-item:hover img { filter: saturate(0.88) brightness(1.06); transform: scale(1.04); }
+    .g-info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 44px 22px 22px;
+      background: linear-gradient(to top, rgba(13,11,9,0.93) 0%, transparent 100%);
+      transform: translateY(100%);
+      transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .g-item:hover .g-info { transform: translateY(0); }
+    .g-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 300; color: var(--cream); margin-bottom: 4px;
+    }
+    .g-price {
+      font-size: 10px; font-weight: 300; letter-spacing: 0.2em; color: var(--gold);
+    }
+    .g-inq {
+      display: inline-block; margin-top: 14px;
+      font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--mist); text-decoration: none;
+      border-bottom: 1px solid rgba(138,133,128,0.3); padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .g-inq:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* SERVICES */
+    #services { background: var(--smoke); }
+    .services-wrap { max-width: 1200px; margin: 0 auto; }
+    .s-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; margin-top: 60px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .s-item {
+      padding: 52px 44px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.4s;
+    }
+    .s-item:last-child { border-right: none; }
+    .s-item:hover { background: rgba(196,164,107,0.04); }
+    .s-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 300;
+      color: rgba(196,164,107,0.14); line-height: 1; margin-bottom: 28px;
+    }
+    .s-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 300; color: var(--cream); margin-bottom: 14px;
+    }
+    .s-desc {
+      font-size: 13px; font-weight: 300; color: var(--mist);
+      line-height: 1.95; margin-bottom: 28px;
+    }
+    .s-link {
+      font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); text-decoration: none;
+      border-bottom: 1px solid rgba(196,164,107,0.3); padding-bottom: 2px;
+      transition: border-color 0.3s;
+    }
+    .s-link:hover { border-color: var(--gold); }
+
+    /* CONTACT */
+    #contact { background: var(--ink); }
+    .contact-wrap { max-width: 700px; margin: 0 auto; }
+    .c-form { margin-top: 60px; display: flex; flex-direction: column; }
+    .c-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .c-field {
+      border: 1px solid rgba(255,255,255,0.07);
+      border-bottom: none;
+      transition: border-color 0.3s;
+      position: relative;
+    }
+    .c-field:focus-within { border-color: rgba(196,164,107,0.38); z-index: 1; }
+    .c-field label {
+      display: block;
+      font-size: 8px; font-weight: 300; letter-spacing: 0.36em;
+      text-transform: uppercase; color: var(--mist);
+      padding: 20px 24px 0;
+    }
+    .c-field input,
+    .c-field select,
+    .c-field textarea {
+      display: block; width: 100%;
+      background: transparent; border: none; outline: none;
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-weight: 300;
+      padding: 8px 24px 20px;
+    }
+    .c-field select option { background: var(--smoke); }
+    .c-field textarea { min-height: 130px; resize: none; }
+    .c-field-last { border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .c-submit {
+      margin-top: 36px; align-self: flex-start;
+      background: transparent;
+      border: 1px solid rgba(196,164,107,0.45);
+      color: var(--cream);
+      font-family: 'Jost', sans-serif;
+      font-size: 10px; font-weight: 300;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      padding: 16px 50px; cursor: pointer;
+      transition: all 0.4s;
+    }
+    .c-submit:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+    /* FOOTER */
+    footer {
+      position: relative; min-height: 440px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      overflow: hidden;
+    }
+    .f-bg {
+      position: absolute; inset: 0;
+      background: url('footer-photo.jpg') center / cover;
+      filter: brightness(0.16) saturate(0.35);
+    }
+    .f-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,11,9,0.97) 0%, rgba(13,11,9,0.55) 60%, rgba(13,11,9,0.2) 100%);
+    }
+    .f-content {
+      position: relative; z-index: 2;
+      padding: 88px 52px 56px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .f-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2vw, 1.55rem);
+      font-weight: 300; font-style: italic; color: var(--parch);
+      max-width: 580px; line-height: 1.75; margin-bottom: 10px;
+    }
+    .f-cite {
+      font-size: 9px; font-weight: 300; letter-spacing: 0.32em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 48px;
+    }
+    .f-social { display: flex; gap: 36px; margin-bottom: 48px; }
+    .f-social a {
+      text-decoration: none;
+      font-size: 9px; font-weight: 300; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--mist); transition: color 0.3s;
+    }
+    .f-social a:hover { color: var(--gold); }
+    .f-copy {
+      font-size: 9px; font-weight: 300; letter-spacing: 0.18em;
+      color: rgba(138,133,128,0.4);
+    }
+
+    /* MODAL */
+    .modal-bg {
+      position: fixed; inset: 0;
+      background: rgba(13,11,9,0.9); backdrop-filter: blur(10px);
+      z-index: 500; display: none;
+      align-items: center; justify-content: center; padding: 40px;
+    }
+    .modal-bg.on { display: flex; }
+    .modal-box {
+      background: var(--smoke);
+      border: 1px solid rgba(255,255,255,0.06);
+      max-width: 860px; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      position: relative;
+      animation: fadeIn 0.4s ease;
+    }
+    .m-img { aspect-ratio: 3/4; overflow: hidden; }
+    .m-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.7); }
+    .m-body {
+      padding: 52px 44px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .m-cat {
+      font-size: 8px; font-weight: 300; letter-spacing: 0.42em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+    }
+    .m-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem; font-weight: 300; color: var(--cream); margin-bottom: 6px;
+    }
+    .m-price {
+      font-size: 11px; font-weight: 300; letter-spacing: 0.2em;
+      color: var(--mist); margin-bottom: 32px;
+    }
+    .m-line { width: 40px; height: 1px; background: rgba(196,164,107,0.38); margin-bottom: 26px; }
+    .m-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-style: italic; color: var(--mist);
+      line-height: 1.75; margin-bottom: 36px;
+    }
+    .m-btn {
+      display: inline-block; text-decoration: none; color: var(--cream);
+      font-size: 9px; font-weight: 300; letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      border: 1px solid rgba(196,164,107,0.4);
+      transition: all 0.4s; align-self: flex-start;
+    }
+    .m-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+    .m-close {
+      position: absolute; top: 18px; right: 18px;
+      background: none; border: none; cursor: pointer;
+      color: var(--mist); font-size: 16px; line-height: 1;
+      transition: color 0.3s; padding: 4px;
+    }
+    .m-close:hover { color: var(--cream); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @media (max-width: 900px) {
+      nav, nav.scrolled { padding: 18px 24px; }
+      .nav-links { gap: 24px; }
+      section { padding: 80px 24px; }
+      #home { padding: 0 24px 64px; }
+      .about-wrap { grid-template-columns: 1fr; gap: 52px; }
+      .s-grid { grid-template-columns: 1fr; }
+      .s-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .c-row { grid-template-columns: 1fr; }
+      .modal-box { grid-template-columns: 1fr; }
+      .m-img { aspect-ratio: 16/9; }
+      .f-content { padding: 60px 24px 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <div class="nav-logo"><img src="logo.png" alt="Piece by Piece"></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Handmade in Munich &nbsp;·&nbsp; One of a kind</p>
+      <h1 class="hero-title">
+        What if you never had to say<br>
+        <em>'someone else has this'</em><br>
+        ever again?
+      </h1>
+      <p class="hero-sub">Real pearls. Seashells. Silver. Wire. Each piece made once.</p>
+      <a href="#gallery" class="hero-cta">Enter the Gallery</a>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-wrap">
+      <div class="about-img">
+        <img src="about-image.jpg" alt="Piece by Piece collection">
+      </div>
+      <div class="about-body">
+        <p class="sec-label">The story</p>
+        <h2 class="sec-title">The moment<br>that changes<br><em>everything</em></h2>
+        <div class="sec-line"></div>
+        <p>Picture this: you walk into a room. You're wearing <em>that</em> necklace — the one that makes you feel powerful, beautiful, you.</p>
+        <p>Someone notices. "Where did you get that?"</p>
+        <p>And here's the best part: when you say "it's one-of-a-kind," you actually mean it. Because at Piece by Piece, once you wear it, that exact design will never exist again.</p>
+        <p>No duplicates. No mass production. Just you, wearing something that's genuinely, impossibly yours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="gallery-head">
+      <p class="sec-label">The collection</p>
+      <h2 class="sec-title">Each piece,<br><em>a world of its own</em></h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="gallery-cat">
+      <div class="cat-header">For your ears <span>Earrings</span></div>
+      <div class="g-grid">
+        <div class="g-item" onclick="openModal('product6.jpg','Pup Champaign','€ 79','Earrings')">
+          <img src="product6.jpg" alt="Pup Champaign">
+          <div class="g-info"><div class="g-name">Pup Champaign</div><div class="g-price">€ 79</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+        <div class="g-item" onclick="openModal('product10.jpg','Lavender\'s Touch','€ 79','Earrings')">
+          <img src="product10.jpg" alt="">
+          <div class="g-info"><div class="g-name">Lavender's Touch</div><div class="g-price">€ 79</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+        <div class="g-item" onclick="openModal('product11.jpg','No. 11','€ 79','Earrings')">
+          <img src="product11.jpg" alt="">
+          <div class="g-info"><div class="g-name">No. 11</div><div class="g-price">€ 79</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+        <div class="g-item" onclick="openModal('product13.jpg','Nature\'s Beauty','€ 79','Earrings')">
+          <img src="product13.jpg" alt="">
+          <div class="g-info"><div class="g-name">Nature's Beauty</div><div class="g-price">€ 79</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+        <div class="g-item" onclick="openModal('product17.jpg','Gold&amp;Blue','€ 79','Earrings')">
+          <img src="product17.jpg" alt="">
+          <div class="g-info"><div class="g-name">Gold&amp;Blue</div><div class="g-price">€ 79</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+        <div class="g-item" onclick="openModal('product21.jpg','Curricular Motion','€ 79','Earrings')">
+          <img src="product21.jpg" alt="Curricular Motion">
+          <div class="g-info"><div class="g-name">Curricular Motion</div><div class="g-price">€ 79</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+        <div class="g-item" onclick="openModal('product22.jpg','Shoreline','€ 79','Earrings')">
+          <img src="product22.jpg" alt="Shoreline">
+          <div class="g-info"><div class="g-name">Shoreline</div><div class="g-price">€ 79</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-cat">
+      <div class="cat-header">For your neck <span>Necklaces</span></div>
+      <div class="g-grid">
+        <div class="g-item" onclick="openModal('product2.1.jpg','Fluidity','€ 89','Necklace')">
+          <img src="product2.1.jpg" alt="">
+          <div class="g-info"><div class="g-name">Fluidity</div><div class="g-price">€ 89</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+        <div class="g-item" onclick="openModal('product15.jpg','Red Velvet','€ 89','Necklace')">
+          <img src="product15.jpg" alt="Red Velvet">
+          <div class="g-info"><div class="g-name">Red Velvet</div><div class="g-price">€ 89</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+        <div class="g-item" onclick="openModal('product23.jpg','Soft as a Stone','€ 89','Necklace')">
+          <img src="product23.jpg" alt="Soft as a Stone">
+          <div class="g-info"><div class="g-name">Soft as a Stone</div><div class="g-price">€ 89</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+        <div class="g-item" onclick="openModal('product27.jpg','Memories','€ 89','Necklace')">
+          <img src="product27.jpg" alt="Memories">
+          <div class="g-info"><div class="g-name">Memories</div><div class="g-price">€ 89</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-cat">
+      <div class="cat-header">For your fingers <span>Rings</span></div>
+      <div class="g-grid">
+        <div class="g-item" onclick="openModal('product7.1.jpg','The Nest','€ 79','Ring')">
+          <img src="product7.1.jpg" alt="">
+          <div class="g-info"><div class="g-name">The Nest</div><div class="g-price">€ 79</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+        <div class="g-item" onclick="openModal('product8.jpg','Wrapped','€ 69','Ring')">
+          <img src="product8.jpg" alt="">
+          <div class="g-info"><div class="g-name">Wrapped</div><div class="g-price">€ 69</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+        <div class="g-item" onclick="openModal('product12.1.jpg','Silver Lining','€ 95','Ring')">
+          <img src="product12.1.jpg" alt="">
+          <div class="g-info"><div class="g-name">Silver Lining</div><div class="g-price">€ 95</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+        <div class="g-item" onclick="openModal('product14.1.jpg','My Valentine','€ 69','Ring')">
+          <img src="product14.1.jpg" alt="">
+          <div class="g-info"><div class="g-name">My Valentine</div><div class="g-price">€ 69</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-cat">
+      <div class="cat-header">Complete collections <span>Sets</span></div>
+      <div class="g-grid">
+        <div class="g-item" onclick="openModal('product9.1.jpg','Celebration','€ 139','Collection')">
+          <img src="product9.1.jpg" alt="Celebration">
+          <div class="g-info"><div class="g-name">Celebration</div><div class="g-price">€ 139</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+        <div class="g-item" onclick="openModal('product20.1.jpg','No. 20','€ 139','Collection')">
+          <img src="product20.1.jpg" alt="">
+          <div class="g-info"><div class="g-name">No. 20</div><div class="g-price">€ 139</div><a class="g-inq" href="#contact">Inquire</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-wrap">
+      <p class="sec-label">What we offer</p>
+      <h2 class="sec-title">How can we bring<br><em>your vision to life?</em></h2>
+      <div class="s-grid">
+        <div class="s-item">
+          <div class="s-num">01</div>
+          <div class="s-title">Custom Orders</div>
+          <p class="s-desc">You have a vision in your head. Let's bring it to life. Your idea, my craftsmanship — jewelry that exists nowhere else on earth.</p>
+          <a href="#contact" class="s-link">Create your vision</a>
+        </div>
+        <div class="s-item">
+          <div class="s-num">02</div>
+          <div class="s-title">Jewelry Repair</div>
+          <p class="s-desc">That piece your grandmother gave you. Don't let it gather dust. Let me restore it so you can wear her story again.</p>
+          <a href="#contact" class="s-link">Revive your treasure</a>
+        </div>
+        <div class="s-item">
+          <div class="s-num">03</div>
+          <div class="s-title">Made to Order</div>
+          <p class="s-desc">Inspired by a piece you love? I can create something in that spirit — similar magic, completely different. Still one-of-a-kind. Still only yours.</p>
+          <a href="#contact" class="s-link">Request your piece</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-wrap">
+      <p class="sec-label">Get in touch</p>
+      <h2 class="sec-title">Let's create<br><em>your story</em></h2>
+      <div class="sec-line"></div>
+      <form class="c-form" action="https://formspree.io/f/xqeypejd" method="POST">
+        <div class="c-row">
+          <div class="c-field"><label>Name</label><input type="text" name="name" required></div>
+          <div class="c-field"><label>Email</label><input type="email" name="email" required></div>
+        </div>
+        <div class="c-row">
+          <div class="c-field"><label>Phone (optional)</label><input type="tel" name="phone"></div>
+          <div class="c-field">
+            <label>I'm interested in</label>
+            <select name="service">
+              <option value="">—</option>
+              <option>Custom Order</option>
+              <option>Jewelry Repair</option>
+              <option>Made to Order</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+        </div>
+        <div class="c-field c-field-last"><label>Message</label><textarea name="message" required></textarea></div>
+        <button type="submit" class="c-submit" onclick="return gtag_report_conversion()">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="f-bg"></div>
+    <div class="f-overlay"></div>
+    <div class="f-content">
+      <p class="f-quote">"What can I say about my jewelry? It speaks for itself."</p>
+      <p class="f-cite">— Elsa Peretti</p>
+      <div class="f-social">
+        <a href="https://instagram.com/piecebypiecefrome" target="_blank">Instagram</a>
+        <a href="https://tiktok.com/@piecebypiece" target="_blank">TikTok</a>
+        <a href="/cdn-cgi/l/email-protection#95f4f9fce6f4d5e5fcf0f6f0f7ece5fcf0f6f0fff0e2f0f9e7ecbbf1f0">Email</a>
+      </div>
+      <p class="f-copy">© 2025 Piece by Piece &nbsp;·&nbsp; Handmade in Munich &nbsp;·&nbsp; All pieces are one-of-a-kind</p>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-bg" id="modal" onclick="closeBg(event)">
+    <div class="modal-box">
+      <button class="m-close" onclick="closeModal()">✕</button>
+      <div class="m-img"><img id="m-img" src="" alt=""></div>
+      <div class="m-body">
+        <div class="m-cat" id="m-cat"></div>
+        <div class="m-name" id="m-name"></div>
+        <div class="m-price" id="m-price"></div>
+        <div class="m-line"></div>
+        <p class="m-note">Each piece is entirely one-of-a-kind. Once it finds its person, it will never be made again.</p>
+        <a href="#contact" class="m-btn" onclick="closeModal()">Inquire About This Piece</a>
+      </div>
+    </div>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    function openModal(src, name, price, cat) {
+      document.getElementById('m-img').src = src;
+      document.getElementById('m-name').textContent = name;
+      document.getElementById('m-price').textContent = price;
+      document.getElementById('m-cat').textContent = cat;
+      document.getElementById('modal').classList.add('on');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modal').classList.remove('on');
+      document.body.style.overflow = '';
+    }
+    function closeBg(e) { if (e.target === document.getElementById('modal')) closeModal(); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const t = document.querySe
